@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Shop - Premium Products</title>
+    <link rel="stylesheet" href="ecom.css">
+</head>
+<body>
+    <!-- Hero Section with Overlay Navbar -->
+    <section class="hero" id="home">
+        <!-- Header -->
+        <header class="header">
+            <nav class="navbar">
+                <div class="nav-container">
+                    <div class="nav-wrapper">
+                        <div class="logo">
+                            <h1>Shopin</h1>
+                        </div>
+                        <div class="hamburger" id="hamburger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <ul class="nav-menu" id="navMenu">
+                            <li><a href="#home" class="nav-link">Home</a></li>
+                            <li><a href="#products" class="nav-link">Products</a></li>
+                            <li><a href="#about" class="nav-link">About</a></li>
+                            <li><a href="#contact" class="nav-link">Contact</a></li>
+                        </ul>
+                        <div class="nav-icons">
+                            <div class="nav-search">
+                                <input
+                                    type="text"
+                                    id="navSearchInput"
+                                    placeholder="Search products..."
+                                />
+
+                                <button class="icon-btn" id="searchBtn" aria-label="Search">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                        <path
+                                            d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="icon-btn cart-btn" id="cartBtn">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M1 1h3l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L22 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span class="cart-count" id="cartCount">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Content -->
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Discover Premium Products</h2>
+                <p class="hero-subtitle">Elevate your style with our curated collection</p>
+                <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+                    Shop Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section 1 : Shoes -->
+    <section class="highlight-section">
+        <div class="highlight-container">
+            <div class="highlight-image">
+                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRj_DR6r6_l7LB_jXyyOpysI5nnPQXiEFiMAWYVNpdUkAiFaKxCjIYEzZHqQcm5JLoL30_8wnLi8Wp-HwCfReMdVWIhh5Tq3EN-R52QEHA4CbjwdeN58E61iQ">
+            </div>
+
+            <div class="highlight-content">
+                <span class="highlight-tag">Fashion</span>
+                <h2>Premium Casual Sneakers</h2>
+                <p>
+                    Crafted for comfort and designed for everyday elegance, our premium sneakers
+                    blend modern aesthetics with unmatched durability. Perfect for both casual
+                    outings and long walks.
+                </p>
+                <div class="highlight-actions">
+                    <span class="highlight-price">$89.99</span>
+                    <button class="btn btn-primary" onclick="addToCart(6)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Section 2 : Headphones -->
+    <section class="highlight-section alt">
+        <div class="highlight-container">
+            <div class="highlight-content">
+                <span class="highlight-tag">Electronics</span>
+                <h2>Wireless Noise-Cancelling Headphones</h2>
+                <p>
+                    Experience immersive sound with crystal-clear audio and deep bass.
+                    Designed for long listening sessions with superior comfort and
+                    cutting-edge wireless technology.
+                </p>
+                <div class="highlight-actions">
+                    <span class="highlight-price">$89.99</span>
+                    <button class="btn btn-primary" onclick="addToCart(1)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="highlight-image">
+                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSXw5xSuM-4kl5IluebN_ypM0v-OzJCbp40Z0IrGVAoqJjbl-uX3fHRKY3tghb0hod-X1OavFJwU5Gm42Z1kIhA_Fc0qfM2" alt="Wireless Headphones">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Handpicked items just for you</p>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="electronics">Electronics</button>
+                <button class="filter-btn" data-filter="fashion">Fashion</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Free Shipping</h3>
+                    <p>On orders over $50</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payment</h3>
+                    <p>100% secure transactions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">↩️</div>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>24/7 Support</h3>
+                    <p>Always here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Modern Shop</h2>
+                    <p>We believe in quality over quantity. Each product in our collection is carefully selected to ensure it meets our high standards of craftsmanship and design.</p>
+                    <p>Our mission is to provide you with premium products that enhance your lifestyle while maintaining sustainability and ethical practices.</p>
+                    <button class="btn btn-outline">Learn More</button>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <svg width="100%" height="100%" viewBox="0 0 400 300">
+                            <rect width="400" height="300" fill="#f0f0f0"/>
+                            <text x="50%" y="50%" text-anchor="middle" fill="#999" font-size="20">Our Story</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive offers and updates</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear from you</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📍 Address</h3>
+                        <p>123 Modern Street<br>New York, NY 10001</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p>hello@modernshop.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📞 Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>MODERNSHOP</h3>
+                    <p>Your destination for premium products and exceptional service.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">FB</a>
+                        <a href="#" class="social-link">IG</a>
+                        <a href="#" class="social-link">TW</a>
+                        <a href="#" class="social-link">LI</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ModernShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="ecom.js"></script>
+</body>
+</html>
