@@ -1104,6 +1104,10 @@ body {
     border: 1px solid var(--border-color);
 }
 
+    .nav-icons.search-active .cart-btn {
+        display: none;
+    }
+
     
     .hero {
         min-height: 90vh;

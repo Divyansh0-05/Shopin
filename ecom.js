@@ -115,6 +115,7 @@ const filterButtons = document.querySelectorAll('.filter-btn');
 const newsletterForm = document.getElementById('newsletterForm');
 const contactForm = document.getElementById('contactForm');
 const searchBtn = document.getElementById('searchBtn');
+const navIcons = document.querySelector('.nav-icons');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -210,7 +211,7 @@ function createProductCard(product) {
         <div class="product-info">
             <div class="product-category">${product.category}</div>
             <h3 class="product-name">${product.name}</h3>
-            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-price">₹${product.price.toFixed(2)}</div>
             <div class="product-actions">
                 <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
                 <button class="quick-view" onclick="quickView(${product.id})">👁️</button>
@@ -264,7 +265,7 @@ function renderCart() {
 
     if (cart.length === 0) {
         cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
-        cartTotal.textContent = '$0.00';
+        cartTotal.textContent = '₹0.00';
         return;
     }
 
@@ -285,7 +286,7 @@ function renderCart() {
 
             <div class="cart-item-info">
                 <div class="cart-item-name">${item.name}</div>
-                <div class="cart-item-price">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                <div class="cart-item-price">₹${item.price.toFixed(2)} x ${item.quantity}</div>
             </div>
             <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
                 Remove
@@ -295,7 +296,7 @@ function renderCart() {
         cartItems.appendChild(cartItem);
     });
 
-    cartTotal.textContent = `$${total.toFixed(2)}`;
+    cartTotal.textContent = `₹${total.toFixed(2)}`;
 }
 
 // Quick View
@@ -303,7 +304,7 @@ function quickView(productId) {
     const product = products.find(p => p.id === productId);
     if (!product) return;
 
-    alert(`${product.name}\n\nCategory: ${product.category}\nPrice: $${product.price.toFixed(2)}\n\nClick "Add to Cart" to purchase this item!`);
+    alert(`${product.name}\n\nCategory: ${product.category}\nPrice: ₹${product.price.toFixed(2)}\n\nClick "Add to Cart" to purchase this item!`);
 }
 
 // Show Notification
@@ -421,11 +422,45 @@ document.addEventListener('DOMContentLoaded', () => {
 const navSearch = document.querySelector('.nav-search');
 const navSearchInput = document.getElementById('navSearchInput');
 
+function applySearchFilter() {
+    if (!navSearchInput) return;
+    const value = navSearchInput.value.trim().toLowerCase();
+
+    if (value === '') {
+        renderProducts('all');
+        return;
+    }
+
+    const productsSection = document.getElementById('products');
+    if (productsSection) {
+        productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(value) ||
+        p.category.toLowerCase().includes(value)
+    );
+
+    productsGrid.innerHTML = '';
+    filtered.forEach(product => {
+        productsGrid.appendChild(createProductCard(product));
+    });
+
+    if (filtered.length === 0) {
+        productsGrid.innerHTML = '<p class="empty-cart">No products found</p>';
+    }
+}
+
 searchBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     navSearch.classList.toggle('active');
 
-    if (navSearch.classList.contains('active')) {
+    const isActive = navSearch.classList.contains('active');
+    if (navIcons) {
+        navIcons.classList.toggle('search-active', isActive);
+    }
+
+    if (isActive) {
         navSearchInput.focus();
     } else {
         navSearchInput.value = '';
@@ -434,23 +469,16 @@ searchBtn.addEventListener('click', (e) => {
 });
 
 
-navSearchInput.addEventListener('input', () => {
-    const value = navSearchInput.value.toLowerCase();
-
-    const filtered = products.filter(p =>
-        p.name.toLowerCase().includes(value)
-    );
-
-    productsGrid.innerHTML = '';
-    filtered.forEach(product => {
-        productsGrid.appendChild(createProductCard(product));
-    });
-});
+navSearchInput?.addEventListener('input', applySearchFilter);
+navSearchInput?.addEventListener('keyup', applySearchFilter);
 
 
 // search in mobile
 document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-search')) {
         document.querySelector('.nav-search')?.classList.remove('active');
+        if (navIcons) {
+            navIcons.classList.remove('search-active');
+        }
     }
 });
